@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Bili Together</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="watch">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Bili Together</p>
+            <h1>异地也能一起追剧</h1>
+          </div>
+          <div class="room-card">
+            <span>房间</span>
+            <strong id="roomLabel">--</strong>
+            <button id="copyInvite" class="icon-button" type="button" title="复制邀请链接" aria-label="复制邀请链接">⧉</button>
+          </div>
+        </header>
+
+        <div class="player-frame" id="playerFrame">
+          <div class="empty-player" id="emptyPlayer">
+            <strong>粘贴 Bilibili 视频链接开始</strong>
+            <span>支持 BV / av 链接，房间成员会同步收到同一个播放入口。</span>
+          </div>
+          <iframe id="biliPlayer" title="Bilibili 播放器" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="control-panel">
+          <form id="videoForm" class="video-form">
+            <input id="videoUrl" name="videoUrl" type="text" placeholder="粘贴 bilibili.com/video/BV... 链接" autocomplete="off">
+            <button type="submit">载入</button>
+          </form>
+
+          <div class="sync-controls">
+            <button id="playTogether" type="button">一起播放</button>
+            <button id="pauseTogether" type="button">一起暂停</button>
+            <label class="time-field">
+              <span>我的进度</span>
+              <input id="positionInput" type="text" inputmode="numeric" placeholder="12:34">
+            </label>
+            <button id="sendPosition" type="button">同步进度</button>
+          </div>
+
+          <div class="timeline">
+            <div>
+              <span>房间状态</span>
+              <strong id="roomStatus">未开始</strong>
+            </div>
+            <div>
+              <span>建议跳到</span>
+              <strong id="roomPosition">00:00</strong>
+            </div>
+            <div>
+              <span>在线</span>
+              <strong id="viewerCount">1 人</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="identity">
+          <label>
+            <span>你的昵称</span>
+            <input id="nameInput" type="text" maxlength="24" autocomplete="nickname">
+          </label>
+          <label>
+            <span>心情颜色</span>
+            <input id="colorInput" type="color">
+          </label>
+        </section>
+
+        <section class="people">
+          <div class="section-head">
+            <h2>同看的人</h2>
+            <span id="heartbeat">连接中</span>
+          </div>
+          <div id="viewerList" class="viewer-list"></div>
+        </section>
+
+        <section class="chat">
+          <div class="section-head">
+            <h2>小纸条</h2>
+          </div>
+          <div id="messages" class="messages"></div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" maxlength="300" placeholder="说点什么..." autocomplete="off">
+            <button type="submit">发送</button>
+          </form>
+        </section>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
