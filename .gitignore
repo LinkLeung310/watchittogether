@@ -1,0 +1,7 @@
+tools/
+*.log
+public-url.txt
+node_modules/
+.env
+.DS_Store
+Thumbs.db
