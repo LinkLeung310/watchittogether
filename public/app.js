@@ -9,6 +9,8 @@ const state = {
 
 const els = {
   roomLabel: document.querySelector("#roomLabel"),
+  roomForm: document.querySelector("#roomForm"),
+  roomInput: document.querySelector("#roomInput"),
   copyInvite: document.querySelector("#copyInvite"),
   playerFrame: document.querySelector("#playerFrame"),
   biliPlayer: document.querySelector("#biliPlayer"),
@@ -39,6 +41,7 @@ function init() {
   }
 
   els.roomLabel.textContent = state.roomId;
+  els.roomInput.value = state.roomId;
   els.nameInput.value = state.viewer.name;
   els.colorInput.value = state.viewer.color;
   connectEvents();
@@ -50,6 +53,11 @@ function init() {
 
 function bindEvents() {
   els.copyInvite.addEventListener("click", copyInvite);
+
+  els.roomForm.addEventListener("submit", event => {
+    event.preventDefault();
+    switchRoom(els.roomInput.value);
+  });
 
   els.nameInput.addEventListener("input", () => {
     state.viewer.name = els.nameInput.value.trim() || "我";
@@ -108,7 +116,42 @@ function bindEvents() {
 
 function getRoomId() {
   const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
-  return hash.get("room") || randomRoom();
+  return sanitizeRoomId(hash.get("room")) || randomRoom();
+}
+
+function sanitizeRoomId(value) {
+  return String(value || "")
+    .trim()
+    .replace(/[^\w-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 40);
+}
+
+function switchRoom(value) {
+  const nextRoomId = sanitizeRoomId(value);
+  if (!nextRoomId) {
+    showToast("请输入房间号。");
+    return;
+  }
+  if (nextRoomId === state.roomId) {
+    showToast("已经在这个房间。");
+    return;
+  }
+
+  state.roomId = nextRoomId;
+  state.room = null;
+  state.lastAppliedPlaybackAt = 0;
+  els.roomLabel.textContent = nextRoomId;
+  els.roomInput.value = nextRoomId;
+  els.biliPlayer.removeAttribute("src");
+  els.playerFrame.classList.remove("has-video");
+  els.viewerList.innerHTML = "";
+  els.messages.innerHTML = "";
+  history.pushState(null, "", `#room=${encodeURIComponent(nextRoomId)}`);
+  connectEvents();
+  loadState();
+  showToast(`已进入房间 ${nextRoomId}`);
 }
 
 function randomRoom() {

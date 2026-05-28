@@ -209,11 +209,16 @@ h2 {
 }
 
 .video-form,
+.room-form,
 .sync-controls,
 .chat-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
+}
+
+.room-form {
+  min-width: 230px;
 }
 
 .sync-controls {
@@ -478,6 +483,7 @@ input[type="color"] {
   }
 
   .video-form,
+  .room-form,
   .chat-form {
     grid-template-columns: 1fr;
   }
